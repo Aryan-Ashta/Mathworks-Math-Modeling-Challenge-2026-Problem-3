@@ -1,0 +1,6 @@
+transition,rate_quarterly,rate_monthly,source,confidence
+S3->S4 (current->30d delinquent),0.0294,0.0098,FRED DRCCLACBS (live; delinq stock 2.94%),High
+S4->S5 (30d->90d delinquent),0.028,0.009333333333333334,NY Fed HHDC Q4 2023 (hardcoded),High
+S5 cure (delinquency resolved),0.05,0.016666666666666666,cached CSV (previously fetched) (implied: delinq 3.17% - chargeoff 4.56%),High
+S5->S6 (charge-off),0.045575,0.015191666666666666,cached CSV (previously fetched) (4-qtr avg charge-off: 4.56%),High
+Gambling uplift multiplier (S1+),1.14,1.14,Baker et al. (2024),Medium

@@ -1,0 +1,471 @@
+{
+  "model_version": "1.4",
+  "created": "2026-03-01T16:52:01.494877",
+  "references": [
+    "Baker et al. (2024) - NBER Working Paper 33108",
+    "Hollenbeck, Larsen & Proserpio (2024) - SSRN 4903302",
+    "Valenciano-Mendoza et al. (2023) - Journal of Gambling Studies",
+    "SSRN 4856684 (2024) - Effects of Sports Betting Legalization"
+  ],
+  "data_sources": {
+    "US": [
+      "FRED/G.19",
+      "CFPB Complaints",
+      "FDIC BankFind",
+      "NY Fed HHDC",
+      "AO Courts"
+    ],
+    "UK": [
+      "Gambling Commission",
+      "Bank of England",
+      "FCA Financial Lives",
+      "Insolvency Service"
+    ]
+  },
+  "digestible_metric_36m": {
+    "US": {
+      "name": "ABR-36",
+      "definition": "Attributable Bankruptcy Risk at 36 months = excess S7 (gambling-counterfactual) / initial active gamblers (S0-S6).",
+      "percent": 0.06883883242308987,
+      "per_100k": 68.83883242308987,
+      "one_in_n": 1453,
+      "excess_s7_36": 2402,
+      "active_gamblers_0m": 3490000
+    },
+    "UK": {
+      "name": "ABR-36",
+      "definition": "Attributable Bankruptcy Risk at 36 months = excess S7 (gambling-counterfactual) / initial active gamblers (S0-S6).",
+      "percent": 0.14365834055331073,
+      "per_100k": 143.65834055331072,
+      "one_in_n": 696,
+      "excess_s7_36": 459,
+      "active_gamblers_0m": 319500
+    },
+    "combined_weighted": {
+      "name": "ABR-36 (combined weighted)",
+      "definition": "Combined attributable bankruptcy risk at 36 months across US+UK weighted by initial active gamblers.",
+      "percent": 0.07510171938574617,
+      "per_100k": 75.10171938574616,
+      "one_in_n": 1332,
+      "excess_s7_36": 2861,
+      "active_gamblers_0m": 3809500
+    }
+  },
+  "digestible_metric_atrisk_cumulative_36m": {
+    "US": {
+      "name": "At-Risk Cumulative ABR-36",
+      "definition": "Attributable cumulative bankruptcy-entry risk at 36 months = excess cumulative S7 entries (gambling-counterfactual) / initial at-risk gamblers (S1-S6).",
+      "percent": 0.20120407935565518,
+      "per_100k": 201.20407935565518,
+      "one_in_n": 497,
+      "excess_cumulative_s7_entries_36": 2998,
+      "at_risk_gamblers_0m": 1490000
+    },
+    "UK": {
+      "name": "At-Risk Cumulative ABR-36",
+      "definition": "Attributable cumulative bankruptcy-entry risk at 36 months = excess cumulative S7 entries (gambling-counterfactual) / initial at-risk gamblers (S1-S6).",
+      "percent": 0.413234332820392,
+      "per_100k": 413.234332820392,
+      "one_in_n": 242,
+      "excess_cumulative_s7_entries_36": 576,
+      "at_risk_gamblers_0m": 139500
+    },
+    "combined_weighted": {
+      "name": "At-Risk Cumulative ABR-36 (combined weighted)",
+      "definition": "Combined attributable cumulative bankruptcy-entry risk at 36 months across US+UK weighted by initial at-risk gamblers (S1-S6).",
+      "percent": 0.21933108315434183,
+      "per_100k": 219.33108315434183,
+      "one_in_n": 456,
+      "excess_cumulative_s7_entries_36": 3574,
+      "at_risk_gamblers_0m": 1629500
+    }
+  },
+  "total_gambling_losses_36m": {
+    "assumption": "Attributable cumulative cases at month 36 multiplied by chasing-adjusted accrued loss per case (principal + added chasing losses + APR interest over 36 months).",
+    "US": {
+      "currency": "USD",
+      "loss_profile_36m": {
+        "currency": "USD",
+        "principal": 3000,
+        "additional_monthly_chasing": 200,
+        "horizon_months": 36,
+        "months_simulated": 36,
+        "interest_36m": 4006.905192814215,
+        "added_losses_36m": 7200.0,
+        "accrued_loss_per_case_36m": 14206.905192814214
+      },
+      "attributable_cumulative_cases_36m": 2998,
+      "total_lost_36m": 42592302
+    },
+    "UK": {
+      "currency": "GBP",
+      "loss_profile_36m": {
+        "currency": "GBP",
+        "principal": 3000,
+        "additional_monthly_chasing": 200,
+        "horizon_months": 36,
+        "months_simulated": 36,
+        "interest_36m": 4360.918792562445,
+        "added_losses_36m": 7200.0,
+        "accrued_loss_per_case_36m": 14560.918792562445
+      },
+      "attributable_cumulative_cases_36m": 576,
+      "total_lost_36m": 8387089
+    }
+  },
+  "diagnostics": {
+    "transition_layer": {
+      "US": {
+        "country": "US",
+        "row_sum_max_error": 0.0,
+        "min_entry": 0.0,
+        "absorbing_states_ok": true,
+        "state_persistence": {
+          "S7": 0.988,
+          "S8": 0.994
+        },
+        "s5_outflow_monthly": 0.0947,
+        "s5_expected_dwell_months": 10.559662090813093,
+        "calibration_abs_error": {
+          "S3->S4": 0.0,
+          "S4->S5": 0.0,
+          "S5->S6": 0.0,
+          "S5 cure": 0.0
+        }
+      },
+      "UK": {
+        "country": "UK",
+        "row_sum_max_error": 0.0,
+        "min_entry": 0.0,
+        "absorbing_states_ok": true,
+        "state_persistence": {
+          "S7": 0.988,
+          "S8": 0.994
+        },
+        "s5_outflow_monthly": 0.11170000000000002,
+        "s5_expected_dwell_months": 8.952551477170992,
+        "calibration_abs_error": {
+          "S3->S4": 1.734723475976807e-18,
+          "S4->S5": 0.0,
+          "S5->S6": 0.0,
+          "S5 cure": 0.0
+        }
+      }
+    },
+    "chasing_layer": {
+      "US_low": {
+        "min": 1.022914501335774,
+        "max": 1.02510005629975
+      },
+      "US_high": {
+        "min": 1.0646603380958,
+        "max": 1.0706733186436106
+      },
+      "US_gambling": {
+        "min": 1.14,
+        "max": 1.14
+      },
+      "UK_low": {
+        "min": 1.0232280323817782,
+        "max": 1.0255967853604473
+      },
+      "UK_high": {
+        "min": 1.0655668953992372,
+        "max": 1.0720886614231397
+      },
+      "UK_gambling": {
+        "min": 1.14,
+        "max": 1.14
+      }
+    },
+    "stochastic_layer": {
+      "config": {
+        "n_sims": 250,
+        "transition_concentration": 100,
+        "process_noise": true,
+        "seed": 2026
+      },
+      "summary": {
+        "US": {
+          "baseline": {
+            "36": {
+              "mean": 20761.84,
+              "p05": 18147.05,
+              "p50": 20789.0,
+              "p95": 23263.9
+            },
+            "60": {
+              "mean": 16584.812,
+              "p05": 14233.85,
+              "p50": 16642.5,
+              "p95": 19023.6
+            }
+          },
+          "high_chase": {
+            "36": {
+              "mean": 21260.172,
+              "p05": 18513.35,
+              "p50": 21303.5,
+              "p95": 23753.8
+            },
+            "60": {
+              "mean": 17254.128,
+              "p05": 14782.25,
+              "p50": 17391.0,
+              "p95": 19601.85
+            }
+          },
+          "gambling": {
+            "36": {
+              "mean": 21601.652,
+              "p05": 19307.1,
+              "p50": 21645.0,
+              "p95": 24023.35
+            },
+            "60": {
+              "mean": 17779.164,
+              "p05": 15185.25,
+              "p50": 17775.5,
+              "p95": 20233.0
+            }
+          },
+          "counterfactual": {
+            "36": {
+              "mean": 19202.068,
+              "p05": 17121.7,
+              "p50": 19118.0,
+              "p95": 21436.1
+            },
+            "60": {
+              "mean": 15015.08,
+              "p05": 12902.05,
+              "p50": 15041.0,
+              "p95": 17070.75
+            }
+          },
+          "signed_diff_gambling_minus_cf": {
+            "36": {
+              "mean": 2399.584,
+              "p05": -1025.55,
+              "p50": 2404.5,
+              "p95": 5863.449999999999
+            },
+            "60": {
+              "mean": 2764.084,
+              "p05": -270.84999999999985,
+              "p50": 2708.0,
+              "p95": 6143.849999999997
+            }
+          }
+        },
+        "UK": {
+          "baseline": {
+            "36": {
+              "mean": 2623.564,
+              "p05": 2295.45,
+              "p50": 2625.5,
+              "p95": 2991.1
+            },
+            "60": {
+              "mean": 2144.232,
+              "p05": 1870.6,
+              "p50": 2125.5,
+              "p95": 2485.2
+            }
+          },
+          "high_chase": {
+            "36": {
+              "mean": 2725.752,
+              "p05": 2382.35,
+              "p50": 2734.0,
+              "p95": 3077.5
+            },
+            "60": {
+              "mean": 2264.44,
+              "p05": 1937.45,
+              "p50": 2274.0,
+              "p95": 2584.2
+            }
+          },
+          "gambling": {
+            "36": {
+              "mean": 2848.276,
+              "p05": 2475.45,
+              "p50": 2872.5,
+              "p95": 3177.0999999999995
+            },
+            "60": {
+              "mean": 2389.156,
+              "p05": 2016.25,
+              "p50": 2404.0,
+              "p95": 2732.55
+            }
+          },
+          "counterfactual": {
+            "36": {
+              "mean": 2372.26,
+              "p05": 2052.35,
+              "p50": 2370.5,
+              "p95": 2690.65
+            },
+            "60": {
+              "mean": 1868.304,
+              "p05": 1590.7,
+              "p50": 1861.0,
+              "p95": 2139.1499999999996
+            }
+          },
+          "signed_diff_gambling_minus_cf": {
+            "36": {
+              "mean": 476.016,
+              "p05": 15.450000000000001,
+              "p50": 473.5,
+              "p95": 998.55
+            },
+            "60": {
+              "mean": 520.852,
+              "p05": 57.50000000000003,
+              "p50": 509.5,
+              "p95": 959.7999999999997
+            }
+          }
+        }
+      },
+      "summary_csv": "data/processed/combined/stochastic_summary.csv"
+    }
+  },
+  "US": {
+    "initial_population": {
+      "S0": 2000000,
+      "S1": 700000,
+      "S2": 400000,
+      "S3": 250000,
+      "S4": 80000,
+      "S5": 40000,
+      "S6": 20000,
+      "S7": 5000,
+      "S8": 5000
+    },
+    "s1_to_s7_prob_24mo": 0.0001,
+    "s3_to_s7_prob_24mo": 0.0004,
+    "s7_diff_vs_counterfactual_36mo": 2402,
+    "excess_s7_at_36mo": 2402,
+    "s7_diff_vs_counterfactual_60mo": 2767,
+    "excess_s7_at_60mo": 2767,
+    "stochastic_s7_36": {
+      "mean": 20761.84,
+      "p05": 18147.05,
+      "p50": 20789.0,
+      "p95": 23263.9
+    },
+    "stochastic_s7_60": {
+      "mean": 16584.812,
+      "p05": 14233.85,
+      "p50": 16642.5,
+      "p95": 19023.6
+    },
+    "stochastic_diff_60": {
+      "mean": 2764.084,
+      "p05": -270.84999999999985,
+      "p50": 2708.0,
+      "p95": 6143.849999999997
+    },
+    "abr36": {
+      "name": "ABR-36",
+      "definition": "Attributable Bankruptcy Risk at 36 months = excess S7 (gambling-counterfactual) / initial active gamblers (S0-S6).",
+      "percent": 0.06883883242308987,
+      "per_100k": 68.83883242308987,
+      "one_in_n": 1453,
+      "excess_s7_36": 2402,
+      "active_gamblers_0m": 3490000
+    },
+    "atrisk_cabr36": {
+      "name": "At-Risk Cumulative ABR-36",
+      "definition": "Attributable cumulative bankruptcy-entry risk at 36 months = excess cumulative S7 entries (gambling-counterfactual) / initial at-risk gamblers (S1-S6).",
+      "percent": 0.20120407935565518,
+      "per_100k": 201.20407935565518,
+      "one_in_n": 497,
+      "excess_cumulative_s7_entries_36": 2998,
+      "at_risk_gamblers_0m": 1490000
+    },
+    "total_gambling_loss_36m_usd": 42592302,
+    "gambling_loss_profile_36m_usd": {
+      "currency": "USD",
+      "principal": 3000,
+      "additional_monthly_chasing": 200,
+      "horizon_months": 36,
+      "months_simulated": 36,
+      "interest_36m": 4006.905192814215,
+      "added_losses_36m": 7200.0,
+      "accrued_loss_per_case_36m": 14206.905192814214
+    },
+    "true_cost_3000_loss_usd": 8596
+  },
+  "UK": {
+    "initial_population": {
+      "S0": 180000,
+      "S1": 70000,
+      "S2": 35000,
+      "S3": 20000,
+      "S4": 8000,
+      "S5": 4500,
+      "S6": 2000,
+      "S7": 500,
+      "S8": 500
+    },
+    "s1_to_s7_prob_24mo": 0.0002,
+    "s3_to_s7_prob_24mo": 0.0011,
+    "s7_diff_vs_counterfactual_36mo": 459,
+    "excess_s7_at_36mo": 459,
+    "s7_diff_vs_counterfactual_60mo": 528,
+    "excess_s7_at_60mo": 528,
+    "stochastic_s7_36": {
+      "mean": 2623.564,
+      "p05": 2295.45,
+      "p50": 2625.5,
+      "p95": 2991.1
+    },
+    "stochastic_s7_60": {
+      "mean": 2144.232,
+      "p05": 1870.6,
+      "p50": 2125.5,
+      "p95": 2485.2
+    },
+    "stochastic_diff_60": {
+      "mean": 520.852,
+      "p05": 57.50000000000003,
+      "p50": 509.5,
+      "p95": 959.7999999999997
+    },
+    "abr36": {
+      "name": "ABR-36",
+      "definition": "Attributable Bankruptcy Risk at 36 months = excess S7 (gambling-counterfactual) / initial active gamblers (S0-S6).",
+      "percent": 0.14365834055331073,
+      "per_100k": 143.65834055331072,
+      "one_in_n": 696,
+      "excess_s7_36": 459,
+      "active_gamblers_0m": 319500
+    },
+    "atrisk_cabr36": {
+      "name": "At-Risk Cumulative ABR-36",
+      "definition": "Attributable cumulative bankruptcy-entry risk at 36 months = excess cumulative S7 entries (gambling-counterfactual) / initial at-risk gamblers (S1-S6).",
+      "percent": 0.413234332820392,
+      "per_100k": 413.234332820392,
+      "one_in_n": 242,
+      "excess_cumulative_s7_entries_36": 576,
+      "at_risk_gamblers_0m": 139500
+    },
+    "total_gambling_loss_36m_gbp": 8387089,
+    "gambling_loss_profile_36m_gbp": {
+      "currency": "GBP",
+      "principal": 3000,
+      "additional_monthly_chasing": 200,
+      "horizon_months": 36,
+      "months_simulated": 36,
+      "interest_36m": 4360.918792562445,
+      "added_losses_36m": 7200.0,
+      "accrued_loss_per_case_36m": 14560.918792562445
+    },
+    "true_cost_3000_loss_gbp": 9423
+  }
+}

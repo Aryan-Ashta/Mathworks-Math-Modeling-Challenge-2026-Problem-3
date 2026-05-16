@@ -1,0 +1,11 @@
+state,product,is_legalized,pre_count,post_count,pct_change
+OH,Debt collection,True,1701,1935,13.8
+OH,Credit card or prepaid card,True,1284,972,-24.3
+MA,Debt collection,True,590,671,13.7
+MA,Credit card or prepaid card,True,934,500,-46.5
+NY,Debt collection,True,3752,2768,-26.2
+NY,Credit card or prepaid card,True,2839,3413,20.2
+TX,Debt collection,False,6729,7961,18.3
+TX,Credit card or prepaid card,False,2812,2952,5.0
+CA,Debt collection,False,5477,6795,24.1
+CA,Credit card or prepaid card,False,5672,4686,-17.4

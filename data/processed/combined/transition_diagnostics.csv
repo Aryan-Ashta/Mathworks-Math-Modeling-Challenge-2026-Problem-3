@@ -1,0 +1,3 @@
+country,row_sum_max_error,min_entry,absorbing_states_ok,S7_persistence,S8_persistence,S5_outflow_monthly,S5_expected_dwell_months,S3_S4_abs_err,S4_S5_abs_err,S5_S6_abs_err,S5_cure_abs_err
+US,0.0,0.0,True,0.988,0.994,0.0947,10.559662090813093,0.0,0.0,0.0,0.0
+UK,0.0,0.0,True,0.988,0.994,0.11170000000000002,8.952551477170992,1.734723475976807e-18,0.0,0.0,0.0

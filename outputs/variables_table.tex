@@ -1,0 +1,57 @@
+% Minimal input/output variable table for debt_cascade_model.ipynb
+% Requires (LaTeX preamble): \usepackage{longtable}
+%
+% Notes:
+% - Left column uses math notation suitable for a writeup; second column maps to the Python name.
+% - This table is intentionally minimal (omits plotting-only variables and transient intermediates).
+
+\begin{longtable}{p{0.12\textwidth} p{0.22\textwidth} p{0.10\textwidth} p{0.14\textwidth} p{0.36\textwidth}}
+\caption{Minimal input and output variables in \texttt{debt\_cascade\_model.ipynb} (math $\leftrightarrow$ Python).} \\
+\hline
+\textbf{Math} & \textbf{Python} & \textbf{Role} & \textbf{Type} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Math} & \textbf{Python} & \textbf{Role} & \textbf{Type} & \textbf{Description} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+
+% ------------------------------ Inputs ------------------------------------
+$\mathcal{S}$ & \texttt{STATES} & Input & \texttt{list[str]} & Markov chain state set \texttt{S0}--\texttt{S8}. \\
+
+$\boldsymbol{\alpha}$ & \texttt{NYFED\_TRANSITIONS} & Input & \texttt{pandas.DataFrame} & Monthly transition-rate anchors used to calibrate core deterioration/cure hazards (columns: \texttt{transition}, \texttt{rate\_monthly}). \\
+
+$r_{\mathrm{US}}$ & \texttt{US\_APR} & Input & \texttt{float} & US credit-card APR (annual rate as a decimal) used for compounding/loss profiles. \\
+$r_{\mathrm{UK}}$ & \texttt{UK\_APR} & Input & \texttt{float} & UK credit-card APR (annual rate as a decimal) used for compounding/loss profiles. \\
+
+$\mathbf{n}^{0}_{\mathrm{US}}$ & \texttt{US\_INITIAL\_POP} & Input & \texttt{dict[str,int]} & Initial US population by state at month 0 (keys \texttt{S0}--\texttt{S8}). \\
+$\mathbf{n}^{0}_{\mathrm{UK}}$ & \texttt{UK\_INITIAL\_POP} & Input & \texttt{dict[str,int]} & Initial UK population by state at month 0 (keys \texttt{S0}--\texttt{S8}). \\
+
+$\Theta_{\mathrm{chase}}$ & \texttt{GAMBLING\_SCENARIO} & Input & \texttt{dict} & Loss-chasing configuration used in simulations (includes \texttt{lambda\_max}, \texttt{avg\_balance}, \texttt{balance\_threshold}, \texttt{dynamic\_chasing}). \\
+
+$\Theta_{\mathrm{loss}}$ & \texttt{LOSS\_ASSUMPTION\_PER\_CASE} & Input & \texttt{dict} & Per-case loss assumption for 36-month loss profiles (principal, added monthly chasing, horizon months, APR, currency). \\
+
+$\Theta_{\mathrm{MC}}$ & \texttt{STOCHASTIC\_CONFIG} & Input & \texttt{dict} & Monte Carlo settings (includes \texttt{n\_sims}, \texttt{transition\_concentration}, \texttt{process\_noise}, \texttt{seed}). \\
+
+% ------------------------------ Outputs -----------------------------------
+$\mathbf{T}_{\mathrm{US}}$ & \texttt{T\_US} & Output & \texttt{pandas.DataFrame} & US 9$\times$9 monthly transition matrix ($\mathcal{S}\to\mathcal{S}$); exported to \texttt{data/processed/us/us\_transition\_matrix.csv}. \\
+$\mathbf{T}_{\mathrm{UK}}$ & \texttt{T\_UK} & Output & \texttt{pandas.DataFrame} & UK 9$\times$9 monthly transition matrix; exported to \texttt{data/processed/uk/uk\_transition\_matrix.csv}. \\
+
+$\mathbf{T}^{cf}_{\mathrm{US}}$ & \texttt{T\_US\_cf} & Output & \texttt{pandas.DataFrame} & US counterfactual transition matrix (no-sports-betting baseline dynamics). \\
+$\mathbf{T}^{cf}_{\mathrm{UK}}$ & \texttt{T\_UK\_cf} & Output & \texttt{pandas.DataFrame} & UK counterfactual transition matrix. \\
+
+$\mathcal{X}$ & \texttt{results} & Output & \texttt{dict[str,DataFrame]} & Deterministic Markov projections by scenario (e.g., \texttt{US\_baseline}, \texttt{US\_gambling}); exported to \texttt{data/processed/combined/*\_markov\_output.csv}. \\
+$\mathcal{X}^{cf}$ & \texttt{cf\_results} & Output & \texttt{dict[str,DataFrame]} & Deterministic counterfactual projections (keys: \texttt{US\_counterfactual}, \texttt{UK\_counterfactual}). \\
+
+$\mathcal{L}_{36}$ & \texttt{GAMBLING\_LOSS\_36M} & Output & \texttt{dict} & 36-month aggregate losses: attributable cumulative cases $\times$ per-case accrued loss (principal + added chasing losses + interest). \\
+
+$\Sigma_{\mathrm{MC}}$ & \texttt{STOCHASTIC\_SUMMARY} & Output & \texttt{dict} & Stochastic (Monte Carlo) summary for \texttt{S7} at months 36/60 and for gambling-minus-counterfactual differences; exported to \texttt{data/processed/combined/stochastic\_summary.csv}. \\
+
+$\mathcal{M}$ & \texttt{model\_summary} & Output & \texttt{dict} & Consolidated summary exported to \texttt{outputs/model\_summary.json}. \\
+$\mathcal{R}$ & \texttt{report\_text} & Output & \texttt{str} & Final Markdown report text exported to \texttt{outputs/final\_report.md}. \\
+
+\end{longtable}

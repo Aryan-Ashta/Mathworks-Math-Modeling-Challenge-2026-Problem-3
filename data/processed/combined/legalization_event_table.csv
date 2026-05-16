@@ -1,0 +1,24 @@
+state,online_date,is_legalized,note
+NJ,2018-08-01,True,
+PA,2019-05-21,True,
+IN,2019-10-03,True,
+CO,2020-05-01,True,
+IA,2019-08-15,True,
+IL,2020-06-18,True,
+VA,2021-01-21,True,
+MI,2021-01-22,True,
+AZ,2021-09-09,True,
+CT,2021-10-19,True,
+NY,2022-01-08,True,Online launch most important
+LA,2022-01-28,True,
+KS,2022-09-01,True,
+MD,2022-11-23,True,
+OH,2023-01-01,True,KEY: Large state rapid uptake
+MA,2023-03-10,True,KEY: UMass longitudinal study
+KY,2023-09-28,True,
+VT,2024-01-11,True,
+NC,2024-03-11,True,
+TX,,False,CONTROL
+CA,,False,CONTROL
+GA,,False,CONTROL
+MN,,False,CONTROL
